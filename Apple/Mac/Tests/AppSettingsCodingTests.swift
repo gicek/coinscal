@@ -43,6 +43,13 @@ import Testing
         #expect(try decode(#"{"launchAtLogin":true}"#).launchAtLogin, "a saved choice is kept")
     }
 
+    /// The menu bar badge defaults to on; a saved choice is kept.
+    @Test func menuBarBackgroundDefaultsOn() throws {
+        #expect(AppSettings().showMenuBarBackground)
+        #expect(try decode("{}").showMenuBarBackground)
+        #expect(try decode(#"{"showMenuBarBackground":false}"#).showMenuBarBackground == false, "a saved choice is kept")
+    }
+
     /// Menu bar content defaults to the price; older data without the field and unknown values fall back to it.
     @Test func menuBarContentDefaultsToPrice() throws {
         #expect(AppSettings().menuBarContent == .price)

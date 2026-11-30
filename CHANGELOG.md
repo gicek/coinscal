@@ -7,6 +7,7 @@ Notable changes to the Coinscal app, newest first. Versions follow `MARKETING_VE
 ### Changed
 
 - The menu bar panel uses the background material of the system's menus.
+- "Show Badge" is on by default for new installs.
 
 ## 1.2.0 — 2026-11-18
 

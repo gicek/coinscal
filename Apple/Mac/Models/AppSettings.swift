@@ -12,7 +12,7 @@ struct AppSettings: Codable {
     var customDownColorHex: String = Constants.Defaults.downColorHex
     var priceChangeNotificationEnabled: Bool = true
     var pollingInterval: TimeInterval = Constants.Defaults.pollingInterval
-    var showMenuBarBackground: Bool = false
+    var showMenuBarBackground: Bool = true
     var menuBarContent: MenuBarContent = .price
     var showMenuBarCoinSymbol: Bool = true
     /// Desktop overlay (docs/ARCHITECTURE.md, "Desktop Ticker"): a click-through price panel on the desktop.
