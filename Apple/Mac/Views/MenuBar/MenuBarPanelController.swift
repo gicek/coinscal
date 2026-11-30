@@ -107,11 +107,11 @@ final class MenuBarPanelController {
 
     // MARK: - Look
 
-    /// The system popover material (heavily blurred, so what is behind the panel doesn't compete with the
+    /// The material of the system's menus (heavily blurred, so what is behind the panel doesn't compete with the
     /// price colors), clipped to rounded corners with a stretchable mask image so the corners stay smooth.
     private static func materialView(containing content: NSView, size: CGSize) -> NSView {
         let material = NSVisualEffectView(frame: CGRect(origin: .zero, size: size))
-        material.material = .popover
+        material.material = .menu
         material.blendingMode = .behindWindow
         material.state = .active
         material.maskImage = roundedMask(radius: Constants.Popover.cornerRadius)

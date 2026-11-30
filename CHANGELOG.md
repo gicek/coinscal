@@ -2,6 +2,12 @@
 
 Notable changes to the Coinscal app, newest first. Versions follow `MARKETING_VERSION` in `Apple/project.yml`.
 
+## Unreleased
+
+### Changed
+
+- The menu bar panel uses the background material of the system's menus.
+
 ## 1.2.0 — 2026-11-18
 
 ### Fixed
