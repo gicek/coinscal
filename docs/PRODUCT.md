@@ -40,6 +40,7 @@ A window with four panes, General, Display, Watchlist, and About, under a shared
 - **General**
   - "Open at Login" (off by default) and "Language" (Follow System, English, Simplified Chinese, Traditional Chinese).
   - Prices: "Display Currency" and "Price Change Basis". The basis selector offers "Rolling 24 Hours" (default), "Midnight (UTC+0)", and "Midnight (UTC+8)" in that order. The menu bar color, panel, desktop ticker, and widgets follow this setting.
+  - Price Alerts: "Enable Price Alerts" (on by default) is the master switch; the other controls are available while it is on. "Alert Style" is "System Notification" (default) or "Notch". For the notch only: "Show On" ("All Displays" by default; "Active Display" is the one with the pointer, "Main Display" the one with the menu bar) and "Play Sound" (off by default), with a note that notch alerts don't follow Focus and aren't kept in Notification Center. "Preview" shows a sample alert.
   - Updates: "Automatically Check for Updates" (on by default), "Automatically Install Updates" (off by default; available while automatic checks are on), and the version with "Check for Updates".
 - **Display**
   - Menu Bar: "Show" (Price / Icon), "Coin", "Show Coin Symbol", "Color by Price Change", the "Color Scheme" menu (Green Up, Red Down / Red Up, Green Down / Custom) with "Up Color" and "Down Color" rows for Custom, and "Show Badge". Icon mode disables the price controls. The color scheme and custom colors are available when price coloring is on. Disabled controls retain their selections.
@@ -47,7 +48,7 @@ A window with four panes, General, Display, Watchlist, and About, under a shared
 - **Watchlist**
   - "+" at the right of the title bar opens an add panel with a search field (focused) over the listed coins, matching symbol or name. With no input it lists every listed coin. Clicking a coin toggles it in the watchlist (added coins show a checkmark that turns into a remove sign on hover); the panel stays open. Return adds the first result not yet added. Esc, a click outside, "+" again, or switching panes closes it and clears the search.
   - "Recommended": BTC, ETH, BNB, SOL, ZEC, HYPE, BCH, LTC, UNI, AAVE; click to add or remove.
-  - The watchlist header holds "Price Alerts", the master switch for alerts. While it is on and macOS has notifications for Coinscal turned off, a notice under the header offers "Open System Settings".
+  - While price alerts are off, a notice under the watchlist header says so and offers "Turn On". While they are on with "System Notification" and macOS has notifications for Coinscal turned off, the notice offers "Open System Settings" instead.
   - The watchlist: drag handle to reorder (also with arrow keys when focused or VoiceOver actions), the alert condition and value, and delete. The delete button appears on hover; the row's context menu and a VoiceOver action also delete. Coins without a market show "No market data". An empty watchlist shows "Add Coins", which opens the add panel.
 - **About**: version (selectable), contact, data sources with the "Rates By Exchange Rate API" credit, and open source components.
 
@@ -82,10 +83,20 @@ A price list pinned to the desktop, between the wallpaper and the desktop icons,
 
 ## Price Alerts
 
-- An alert fires only while "Price Alerts" is on and the coin's condition isn't "Off". New coins default to "Change 2%".
+- An alert fires only while "Enable Price Alerts" is on and the coin's condition isn't "Off". New coins default to "Change 2%".
 - **Change**: fires when the price moves at least N% (0.5–200%) from the reference price, then the reference resets to the current price. The reference is the first price received or the price at the last alert, not the 24h open.
 - **Above / Below**: fires once when the price crosses the threshold; staying past it doesn't repeat. Thresholds are entered in the display currency and stored and evaluated in USD. The amount field waits for an exchange rate for the selected currency. Switching a coin to Above or Below proposes the current price ±2%.
 - Without a reference (first price after launch, after changing the display currency) the app records one and doesn't fire, since it can't know whether a crossing happened. Changing the display currency resets every reference. Editing a coin’s alert resets that coin’s reference.
+
+### Notch Alerts
+
+With "Alert Style" set to "Notch", alerts appear as a black island at the top center of the screen, like the iPhone's Dynamic Island.
+
+- It grows out of the notch, or out of the pill-shaped cutout of the touch screen MacBook Pro; on a display without a cutout it drops in from above the top edge. After 5 seconds it shrinks back without bouncing. Hovering keeps it open until 1.5 seconds after the pointer leaves; clicking opens the panel.
+- It shows the coin's logo, the name with the change and current price, and below them the system notification's sentence. The change is the move that fired a Change alert, or the coin's price change for Above / Below, colored by direction.
+- Alerts that fire while it is open follow in turn; a newer alert for a coin replaces its waiting one, and at most 5 wait.
+- "Play Sound" plays the system's default notification sound (the alert sound before macOS 27). VoiceOver announces each alert; with "Reduce motion" the island fades instead of growing.
+- Notification permission is requested, and the Watchlist's notifications-off notice shown, only with "System Notification".
 
 ## Updates
 

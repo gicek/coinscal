@@ -18,7 +18,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     private(set) lazy var settingsVM = SettingsViewModel()
     let catalog = CoinCatalog.bundled()
-    lazy var coinListVM = CoinListViewModel(settingsViewModel: settingsVM, catalog: catalog)
+    lazy var coinListVM = CoinListViewModel(settingsViewModel: settingsVM, catalog: catalog, notifier: alertDispatcher)
+    /// Routes each price alert to a system notification or the notch alert, following "Alert Style".
+    private lazy var alertDispatcher = PriceAlertDispatcher(
+        style: { [weak self] in self?.settingsVM.settings.alertStyle ?? .notification },
+        notification: NotificationService.shared,
+        notch: notchAlerts
+    )
+    /// Lazy: creates no window until the first notch alert.
+    private lazy var notchAlerts = NotchAlertController(settingsVM: settingsVM, logoStore: logoStore) { [weak self] in
+        _ = self?.menuBarPanel?.show()
+    }
     lazy var watchlistVM = WatchlistViewModel(catalog: catalog)
     private let menuBarVM = MenuBarViewModel()
     /// Lazy: the unit-test host never touches the App Group container.
@@ -65,11 +75,21 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         NotificationCenter.default.publisher(for: .coinscalAdjustDesktopOverlay)
             .sink { [weak self] _ in self?.desktopOverlay.beginAdjusting() }
             .store(in: &cancellables)
+        NotificationCenter.default.publisher(for: .coinscalPreviewPriceAlert)
+            .sink { [weak self] _ in self?.previewPriceAlert() }
+            .store(in: &cancellables)
         if opensPanelAfterLaunch {
             opensPanelAfterLaunch = false
             showPanelFromURL(retries: 10)
         }
-        NotificationService.shared.requestPermission()
+        NotificationService.shared.activate()
+        // Ask for notification permission only while alerts use system notifications.
+        settingsVM.$settings
+            .map(\.alertStyle)
+            .removeDuplicates()
+            .filter { $0 == .notification }
+            .sink { _ in NotificationService.shared.requestPermission() }
+            .store(in: &cancellables)
 
         // Sync launch at login
         LaunchAtLoginService.shared.setEnabled(settingsVM.settings.launchAtLogin)
@@ -119,6 +139,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 self?.openSettingsWindow(tab: .watchlist)
             }
         }
+        if ProcessInfo.processInfo.arguments.contains("--preview-price-alert") {
+            // After the first prices arrive, so the preview shows a live price.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in
+                self?.previewPriceAlert()
+            }
+        }
 #endif
     }
 
@@ -138,6 +164,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in
             self?.showPanelFromURL(retries: retries - 1)
         }
+    }
+
+    /// "Preview" in Settings: a Change alert for the menu bar coin with its live price, through the selected style.
+    private func previewPriceAlert() {
+        let settings = settingsVM.settings
+        let coins = coinListVM.coins
+        let coin = coins.first { $0.id == settings.displayedCoinId } ?? coins.first ?? catalog.metadata(for: "bitcoin").map {
+            Coin(id: $0.id, symbol: $0.symbol, name: $0.name, rank: $0.rank, logoAssetName: $0.logoAssetName, logoURL: $0.logoURL)
+        }
+        guard let coin else { return }
+        alertDispatcher.sendPriceAlert(
+            coin: coin,
+            alertKind: .change,
+            threshold: Constants.Defaults.defaultNotificationThreshold,
+            changePercent: coin.priceChangePercent ?? Constants.Defaults.defaultNotificationThreshold,
+            baseCurrency: settings.baseCurrency,
+            usdToTargetRate: 1
+        )
     }
 
     private func isAnotherInstanceRunning() -> Bool {
@@ -401,4 +445,6 @@ extension Notification.Name {
     static let coinscalNavigate = Notification.Name("coinscal.navigate")
     /// Posted by the settings window to drag the desktop overlay into place.
     static let coinscalAdjustDesktopOverlay = Notification.Name("coinscal.adjustDesktopOverlay")
+    /// Posted by the settings window to show a sample price alert in the selected style.
+    static let coinscalPreviewPriceAlert = Notification.Name("coinscal.previewPriceAlert")
 }

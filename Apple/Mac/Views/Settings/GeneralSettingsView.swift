@@ -45,6 +45,8 @@ struct GeneralSettingsView: View {
                 }
             }
 
+            alertsSection
+
             Section(loc("general.section.updates")) {
                 Toggle(loc("general.updates.automatic"), isOn: Binding(
                     get: { updateController.automaticallyChecksForUpdates },
@@ -71,6 +73,53 @@ struct GeneralSettingsView: View {
             }
         }
         .formStyle(.grouped)
+    }
+}
+
+extension GeneralSettingsView {
+    /// The master switch for price alerts and how they look; each coin's condition is set in the Watchlist pane.
+    private var alertsSection: some View {
+        Section(loc("general.notification.priceAlert")) {
+            Toggle(loc("alerts.enabled"), isOn: $settingsVM.settings.priceChangeNotificationEnabled)
+
+            Group {
+                SettingsPickerRow(loc("alerts.style")) {
+                    Picker(loc("alerts.style"), selection: $settingsVM.settings.alertStyle) {
+                        ForEach(AlertStyle.allCases) { style in
+                            Text(style.displayName).tag(style)
+                        }
+                    }
+                    .id(settingsVM.settings.language)
+                }
+
+                Group {
+                    SettingsPickerRow(loc("alerts.displays")) {
+                        Picker(loc("alerts.displays"), selection: $settingsVM.settings.notchAlertDisplays) {
+                            ForEach(NotchAlertDisplays.allCases) { displays in
+                                Text(displays.displayName).tag(displays)
+                            }
+                        }
+                        .id(settingsVM.settings.language)
+                    }
+
+                    Toggle(loc("alerts.sound"), isOn: $settingsVM.settings.notchAlertSound)
+                }
+                .disabled(settingsVM.settings.alertStyle != .notch)
+
+                HStack(alignment: .firstTextBaseline) {
+                    if settingsVM.settings.alertStyle == .notch {
+                        Text(loc("alerts.notch.note"))
+                            .font(.callout)
+                            .foregroundStyle(.secondary)
+                    }
+                    Spacer(minLength: 8)
+                    Button(loc("alerts.preview")) {
+                        NotificationCenter.default.post(name: .coinscalPreviewPriceAlert, object: nil)
+                    }
+                }
+            }
+            .disabled(!settingsVM.settings.priceChangeNotificationEnabled)
+        }
     }
 }
 

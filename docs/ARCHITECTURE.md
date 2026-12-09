@@ -21,7 +21,7 @@
 CoinscalApp (@main) → AppDelegate (wiring; does nothing when it is the unit-test host)
   ├─ SettingsViewModel ── SettingsStore
   ├─ CoinListViewModel ── PriceServicing (PriceService ── HTTPClient, ExchangeRateServicing)
-  │                    └─ PriceAlertNotifying (NotificationService)
+  │                    └─ PriceAlertNotifying (PriceAlertDispatcher → NotificationService or NotchAlertController)
   ├─ MenuBarViewModel → NSStatusItem
   ├─ MenuBarPanelController → NSPanel hosting CoinPopoverView
   ├─ DesktopOverlayController → desktop-level window hosting the shared widget views
@@ -37,7 +37,7 @@ CoinscalWidget (extension) → WidgetDataLoader → App Group snapshot, or its o
 | `Apple/Mac/Models` | `AppSettings`, `WatchlistCoin`, `Coin`, enums |
 | `Apple/Mac/Services` | Prices, exchange rates, HTTP, coin catalog and logos, settings storage, notifications, login item, updates, widget snapshot writer |
 | `Apple/Mac/ViewModels` | `CoinListViewModel`, `SettingsViewModel`, `MenuBarViewModel`, `WatchlistViewModel` |
-| `Apple/Mac/Views` | `MenuBar/` (panel), `Settings/`, `DesktopOverlay/`, `Components/` |
+| `Apple/Mac/Views` | `MenuBar/` (panel), `Settings/`, `DesktopOverlay/`, `NotchAlert/`, `Components/` |
 | `Apple/Mac/Utilities` | `AlertEvaluator`, `PriceFormatter`, `LocalizationManager` |
 | `Apple/Mac/Shared` | Code shared with the widget extension: snapshot model and store, widget rules, widget views, logo cache |
 | `Apple/Mac/Resources` | Assets, `Localizable.xcstrings`, `coins.json` (catalog), `recommendedCoins.json` |
@@ -95,7 +95,7 @@ CoinscalWidget (extension) → WidgetDataLoader → App Group snapshot, or its o
 - The default size is applied with `setContentSize` after `contentViewController` is set (the hosting controller resizes the window to its fitting size) and before `setFrameAutosaveName` restores a saved frame. `windowWillResize` clamps the size, since the hosting controller overrides `maxSize`.
 - `sceneBridgingOptions = [.title, .toolbars]` turns the pane's `navigationTitle` into the window title. The window starts with an empty `.unified` `NSToolbar`. Toolbar items live at the `SettingsWindow` level and exist on every pane, hidden where unused (the Watchlist "+" is transparent, disabled, and hidden from accessibility elsewhere): a pane without toolbar items makes SwiftUI remove the whole toolbar, and the title bar and sidebar shift.
 - Panes set no background color, so the window material shows through. General, Display, and About are grouped `Form`s; Watchlist pads its own content by `settingsContentPadding` (20pt, the grouped form's card inset).
-- The Watchlist pane reads the notification authorization through `NotificationService.isAuthorizationDenied()` when it appears and whenever the app becomes active.
+- The Watchlist pane shows one notice under its header: alerts off, or, with "System Notification", notifications denied (`NotificationService.isAuthorizationDenied()`, read on appear and on activation). The notice text is limited to two lines: an unbounded vertical `fixedSize` reports a huge ideal height at narrow widths, and the window, sized from its content, then lays the pane out off screen.
 - In watchlist rows, the threshold field is an AppKit `NSTextField` wrapper (`FullHitTextField`, `AlertFieldProxy`) that ignores hit testing until edited, because the underlying `NSTableView` intercepts clicks on in-row controls and `FocusState` is unreliable there.
 - Drag reordering is gesture-driven (`WatchlistReorderSupport.swift`): the insertion slot is the floating row's center divided by the fixed 44pt row height, and the order is committed once after the drop animation. Per-row drop targets jitter while rows move aside.
 
@@ -108,6 +108,16 @@ CoinscalWidget (extension) → WidgetDataLoader → App Group snapshot, or its o
 - Position: `desktopOverlayTopLeft` stores the top-left corner in global coordinates (nil means the main display's top right). `DesktopOverlayLayout.frame` places it on the display it overlaps most, or the nearest one, clamped to that display's visible frame, without rewriting the saved value; it is recomputed on screen changes and wake. Older settings stored the bottom-left corner and are converted on decode.
 - Below 20% opacity (`DesktopOverlayLayout.textNeedsHalo`) the content uses a dark appearance and the `widgetTextHalo` environment value, which adds two soft dark shadows to text. While being positioned the background is at least 60% opaque, because fully transparent pixels of a borderless window receive no clicks.
 - Turning the ticker on enters positioning only when the setting changes from off to on (`startsAdjusting`), not at launch.
+
+## Notch Alerts
+
+- Routing: `CoinListViewModel` receives a `PriceAlertDispatcher`, which reads `alertStyle` for each alert and forwards it to `NotificationService` or `NotchAlertController`. Both take their text from `PriceAlertMessage`.
+- `NotificationService` is the notification center's delegate (set at launch), so banners also appear while Coinscal is frontmost. Permission is requested only while "System Notification" is selected. "Preview" posts `coinscalPreviewPriceAlert`, and `AppDelegate` sends a Change alert for the menu bar coin.
+- Screen shape (`NotchAlertGeometry`, unit tested): macOS has no API for the cutout's outline. Its width is the gap between `auxiliaryTopLeftArea` and `auxiliaryTopRightArea`, its band `safeAreaInsets.top`. A gap of 120pt or more is a notch joined to the top edge; a narrower one is a pill (59pt in a 40pt band on the touch screen MacBook Pro), estimated slightly smaller than the real cutout so the collapsed island hides inside it. Without a safe area, the island starts above the top edge. Sizes live in `NotchAlertGeometry.Layout`.
+- Windows: one `NotchAlertWindow` per target display, non-activating and never key, on every Space and over full-screen apps, at `mainMenu + 3`, above the system's menu bar overlay (level 26). Transparent pixels pass clicks through; the hosting view accepts the first mouse.
+- Motion (`NotchAlertMotion`): the windows first draw the collapsed island and expand it one run loop later with a bouncy spring. The collapse has no overshoot, then the windows fade out, which hides any mismatch with the real cutout. The content is masked by the animated `NotchAlertShape`.
+- `NotchAlertController` shares one `NotchAlertModel` across the windows and queues alerts in `NotchAlertQueue`. Only an open island tracks hover, which pauses the dismiss timer.
+- "Play Sound" plays ToneLibrary's `Rebound-EncoreInfinitum.caf`, the tone the notification center plays by default on macOS 27. No public API exposes the user's choice; without the file, `NSSound.beep()` plays.
 
 ## Widgets
 
@@ -166,6 +176,7 @@ The values come from `COINSCAL_APP_ID`, `COINSCAL_DISPLAY_NAME`, and `COINSCAL_U
 | Menu bar and panel | `MenuBarViewModelTests`, `MenuBarPanelLayoutTests` |
 | Widgets | `WidgetTests`: coin choice, freshness, sorting, staleness, snapshot I/O, when to save and reload, string keys |
 | Desktop ticker | `DesktopOverlayTests`: settings, size, position, displays, level |
+| Notch alerts | `NotchAlertTests`: geometry for a notch, a pill, and no cutout; the queue; message text; routing by alert style |
 | Updates | `UpdateControllerTests` |
 
 - `make mac-check-sources` checks every source against the real network (manual, not part of `make test`).

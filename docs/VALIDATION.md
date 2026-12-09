@@ -4,11 +4,11 @@ What is verified and what still needs a manual check. Update this file when a ch
 
 ## Automated Checks
 
-Last run Nov 18, 2026.
+Last run Dec 9, 2026.
 
 | Check | Result |
 |---|---|
-| `make test-mac` | Localization guards (46 files), catalog and release notes validation, 137 unit tests in 16 suites: pass |
+| `make test-mac` | Localization guards, catalog and release notes validation, 147 unit tests in 17 suites: pass |
 | `make test-site` | Localization guards (7 files), 12 offline checks: pass |
 | `make test-release` | 4 offline checks: pass |
 | `make mac-check-sources` | All 4 price and 3 exchange rate sources respond. Both fixed-day modes return BTC and ETH changes from each price source. All 446 queried symbols are priced, plus locally priced USDT. Failover passes. Two cross-source price differences were reported as warnings. |
@@ -22,6 +22,7 @@ macOS 27.2.1 with a debug build, unless noted.
 - Panel: toggles reliably from the status item with a trackpad; closes on outside clicks, Esc, right click, app switching, and Settings; opens from `coinscal://popover`; looks like the system popover in light mode.
 - Opening the panel leaves the frontmost app active (Finder stayed frontmost); the panel closes on another app activating, a second click, Esc, and an outside click; a widget URL still opens it; Settings opened from the panel appears in front of the active app.
 - Right-click menu shows text only.
+- Notch alerts (Dec 9, 2026, built-in touch screen display plus two external displays): "Preview" opens the island on all three displays, growing from the pill on the built-in display and dropping in from the top edge on the external ones, then collapses after about 5 seconds. It shows the logo, name, change, price, and alert sentence. "Play Sound" matches the system notification sound. With alerts off, the Watchlist pane shows the alerts-off notice.
 - Menu bar price stays sharp on an inactive display, with and without a background.
 - The app no longer requests periodic widget reloads (none in 6 minutes, down from one every 5 minutes); "Coinscal" and "Coinscal Debug" widgets coexist.
 - Desktop ticker: level, click-through, positioning across displays, and persistence (macOS 26).
@@ -53,6 +54,15 @@ macOS 27.2.1 with a debug build, unless noted.
 - With a real click on the panel's gear, Settings comes to the front and becomes active.
 - The colored price without a background on an active display; the background with coloring off on light and dark menu bars; a non-Retina display.
 - The right-click menu shows no icons on macOS 14 and 26.
+
+**Notch alerts**
+- On the touch screen MacBook Pro, the collapsed island stays inside the pill cutout at the start and end of the animation, with no black edge around the camera. If it shows, adjust the pill estimate in `NotchAlertGeometry.Layout`.
+- On a MacBook with the classic notch: the island hangs from the notch, and its content sits below it.
+- Hovering keeps the island open while Coinscal is inactive; clicking it opens the panel on the first click.
+- "Show On": "Active Display" follows the pointer, and "Main Display" uses the display with the menu bar. Displays added or removed while the island is open.
+- Over a full-screen app and on another Space; with "Reduce motion"; with VoiceOver; several alerts in one polling round.
+- With Settings in front, "Preview" in "System Notification" style shows a banner with sound.
+- General → Price Alerts in all three languages, with the controls disabled while alerts are off; "Turn On" in the Watchlist notice; switching to "System Notification" asks for permission.
 
 **Settings and desktop ticker**
 - On a real Mac, verify that editing and leaving an absolute alert amount preserves its decimals and that the field waits for the selected currency’s rate. Check reorder with the keyboard and VoiceOver.

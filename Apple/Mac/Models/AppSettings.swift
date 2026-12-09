@@ -11,6 +11,12 @@ struct AppSettings: Codable {
     var customUpColorHex: String = Constants.Defaults.upColorHex
     var customDownColorHex: String = Constants.Defaults.downColorHex
     var priceChangeNotificationEnabled: Bool = true
+    /// How price alerts are shown: a system notification, or an island at the top of the screen.
+    var alertStyle: AlertStyle = .notification
+    /// Which displays show the notch alert.
+    var notchAlertDisplays: NotchAlertDisplays = .all
+    /// Whether the notch alert plays the default notification sound; system notifications always play it.
+    var notchAlertSound: Bool = false
     var pollingInterval: TimeInterval = Constants.Defaults.pollingInterval
     var showMenuBarBackground: Bool = true
     var menuBarContent: MenuBarContent = .price
@@ -35,6 +41,7 @@ struct AppSettings: Codable {
         case launchAtLogin, language, baseCurrency, priceChangeBasis, priceColorEnabled, colorScheme
         case customUpColorHex, customDownColorHex
         case priceChangeNotificationEnabled, pollingInterval
+        case alertStyle, notchAlertDisplays, notchAlertSound
         case showMenuBarBackground, menuBarContent, showMenuBarCoinSymbol, displayedCoinId
         case desktopOverlayEnabled, desktopOverlayBackgroundOpacity, desktopOverlayTextSize, desktopOverlayTopLeft
         case watchlistCoins = "addedCoins"
@@ -64,6 +71,9 @@ struct AppSettings: Codable {
         customUpColorHex = value(.customUpColorHex, d.customUpColorHex)
         customDownColorHex = value(.customDownColorHex, d.customDownColorHex)
         priceChangeNotificationEnabled = value(.priceChangeNotificationEnabled, d.priceChangeNotificationEnabled)
+        alertStyle = value(.alertStyle, d.alertStyle)
+        notchAlertDisplays = value(.notchAlertDisplays, d.notchAlertDisplays)
+        notchAlertSound = value(.notchAlertSound, d.notchAlertSound)
         pollingInterval = value(.pollingInterval, d.pollingInterval)
         showMenuBarBackground = value(.showMenuBarBackground, d.showMenuBarBackground)
         menuBarContent = value(.menuBarContent, d.menuBarContent)
@@ -258,6 +268,41 @@ enum MenuBarContent: String, Codable, CaseIterable, Identifiable {
         switch self {
         case .price: return loc("menubarContent.price")
         case .icon:  return loc("menubarContent.icon")
+        }
+    }
+}
+
+/// How a price alert is presented.
+enum AlertStyle: String, Codable, CaseIterable, Identifiable {
+    case notification
+    case notch
+
+    var id: String { rawValue }
+
+    @MainActor
+    var displayName: String {
+        switch self {
+        case .notification: return loc("alerts.style.notification")
+        case .notch:        return loc("alerts.style.notch")
+        }
+    }
+}
+
+/// Displays that show a notch alert: every display, the one with the pointer, or the main display (the one with
+/// the menu bar in System Settings → Displays).
+enum NotchAlertDisplays: String, Codable, CaseIterable, Identifiable {
+    case all
+    case active
+    case main
+
+    var id: String { rawValue }
+
+    @MainActor
+    var displayName: String {
+        switch self {
+        case .all:    return loc("alerts.displays.all")
+        case .active: return loc("alerts.displays.active")
+        case .main:   return loc("alerts.displays.main")
         }
     }
 }

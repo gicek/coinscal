@@ -43,6 +43,23 @@ import Testing
         #expect(try decode(#"{"launchAtLogin":true}"#).launchAtLogin, "a saved choice is kept")
     }
 
+    /// Alerts stay system notifications by default; the notch alert shows on all displays without sound.
+    @Test func alertStyleDefaultsAndFallbacks() throws {
+        let defaults = try decode("{}")
+        #expect(defaults.alertStyle == .notification)
+        #expect(defaults.notchAlertDisplays == .all)
+        #expect(defaults.notchAlertSound == false)
+
+        let saved = try decode(#"{"alertStyle":"notch","notchAlertDisplays":"main","notchAlertSound":true}"#)
+        #expect(saved.alertStyle == .notch)
+        #expect(saved.notchAlertDisplays == .main)
+        #expect(saved.notchAlertSound)
+
+        let unknown = try decode(#"{"alertStyle":"hologram","notchAlertDisplays":"left"}"#)
+        #expect(unknown.alertStyle == .notification)
+        #expect(unknown.notchAlertDisplays == .all)
+    }
+
     /// The menu bar badge defaults to on; a saved choice is kept.
     @Test func menuBarBackgroundDefaultsOn() throws {
         #expect(AppSettings().showMenuBarBackground)

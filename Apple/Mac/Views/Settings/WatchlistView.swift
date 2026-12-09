@@ -164,15 +164,13 @@ struct WatchlistView: View {
                 Text(loc("watchlist.added"))
                     .font(.headline)
                 Spacer()
-                // Master switch for every coin's alert condition below.
-                Toggle(loc("general.notification.priceAlert"), isOn: $settingsVM.settings.priceChangeNotificationEnabled)
-                    .toggleStyle(.switch)
-                    .controlSize(.small)
             }
             .padding(.vertical, 10)
             .fixedSize(horizontal: false, vertical: true)
 
-            if settingsVM.settings.priceChangeNotificationEnabled && notificationsDenied {
+            if !settingsVM.settings.priceChangeNotificationEnabled {
+                alertsOffNotice
+            } else if settingsVM.settings.alertStyle == .notification && notificationsDenied {
                 notificationsDeniedNotice
             }
 
@@ -195,21 +193,36 @@ struct WatchlistView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 
+    /// The master switch in General → Price Alerts is off, so the conditions below won't fire.
+    private var alertsOffNotice: some View {
+        notice(icon: "bell.slash.fill", tint: .secondary, text: loc("watchlist.alertsOff"),
+               button: loc("watchlist.alertsOff.turnOn")) {
+            settingsVM.settings.priceChangeNotificationEnabled = true
+        }
+    }
+
     /// Alerts are on but macOS won't show them.
     private var notificationsDeniedNotice: some View {
+        notice(icon: "exclamationmark.triangle.fill", tint: .orange, text: loc("watchlist.notificationsDenied"),
+               button: loc("watchlist.openNotificationSettings")) {
+            NotificationService.shared.openSystemNotificationSettings()
+        }
+    }
+
+    private func notice(icon: String, tint: Color, text: String, button: String, action: @escaping () -> Void) -> some View {
         HStack(spacing: 8) {
-            Image(systemName: "exclamationmark.triangle.fill")
-                .foregroundStyle(.orange)
+            Image(systemName: icon)
+                .foregroundStyle(tint)
                 .accessibilityHidden(true)
-            Text(loc("watchlist.notificationsDenied"))
+            // At most two lines: an unbounded vertical fixedSize reports a huge ideal height at narrow widths, and the
+            // window, sized from its content, then lays the whole pane out off screen.
+            Text(text)
                 .font(.callout)
                 .foregroundStyle(.secondary)
-                .fixedSize(horizontal: false, vertical: true)
-            Spacer(minLength: 8)
-            Button(loc("watchlist.openNotificationSettings")) {
-                NotificationService.shared.openSystemNotificationSettings()
-            }
-            .controlSize(.small)
+                .lineLimit(2)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Button(button, action: action)
+                .controlSize(.small)
         }
         .padding(.bottom, 10)
     }

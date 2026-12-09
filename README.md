@@ -9,7 +9,7 @@ Website: [coinscal.app](https://coinscal.app/) · Download: [latest release](htt
 - **Menu bar price**: the selected coin's price, optionally colored by price change and set on a colored background, or just the app icon.
 - **Watchlist panel**: click the menu bar item for the price and change of every coin in your watchlist. Choose a rolling 24-hour window or a day starting at midnight in UTC+0 or UTC+8.
 - **Watchlist**: search about 450 coins (the top 1000 by market cap that trade against USDT on Binance, OKX, or Bybit), add recommended coins, and drag to reorder. Coins the catalog marks as migrated to a successor are replaced automatically.
-- **Price alerts**: per coin, above or below a price, or a percentage move; delivered as system notifications.
+- **Price alerts**: per coin, above or below a price, or a percentage move; delivered as system notifications, or as an island that grows out of the notch, in the manner of the iPhone's Dynamic Island.
 - **Widgets**: "Coin Price" and "Watchlist" for the desktop and Notification Center. They refresh on their own, even when the app isn't running.
 - **Desktop ticker**: a click-through price list pinned to the desktop, updated with the app every 10 seconds.
 - **12 display currencies**: USD, CNY, KRW, HKD, JPY, TWD, SGD, MYR, AUD, CAD, EUR, GBP.
@@ -25,7 +25,7 @@ macOS 14 or later on Apple silicon.
 
 - Coinscal talks only to the public price and exchange rate APIs listed in [Data Sources](docs/DATA_SOURCES.md), and once a day to `dl.coinscal.app` to check for updates.
 - No account, analytics, or telemetry. Settings stay on your Mac.
-- Notification permission is used only for price alerts.
+- Notification permission is used only for price alerts, and requested only while they use system notifications.
 
 ## Building from Source
 

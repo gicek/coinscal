@@ -4,10 +4,19 @@ Notable changes to the Coinscal app, newest first. Versions follow `MARKETING_VE
 
 ## Unreleased
 
+### Fixed
+
+- Price alerts show as banners while the Settings window is in front, instead of going straight to Notification Center.
+
+### Added
+
+- Notch alerts: in Settings → General → Price Alerts, choose "Notch" to show alerts as an island that grows out of the notch or pill-shaped cutout, or drops in from the top edge on other displays. Choose the displays and whether to play a sound; "Preview" shows a sample alert.
+
 ### Changed
 
 - The menu bar panel uses the background material of the system's menus.
 - "Show Badge" is on by default for new installs.
+- The price alerts switch moves from the watchlist header to Settings → General → Price Alerts, as "Enable Price Alerts". While alerts are off, the Watchlist pane shows a notice with "Turn On".
 
 ## 1.2.0 — 2026-11-18
 

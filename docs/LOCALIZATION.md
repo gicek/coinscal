@@ -36,6 +36,7 @@ The Chinese terms are the values of these keys in `Localizable.xcstrings`.
 | Alert: above / below / change / off | Above / Below / Change / Off | `alertKind.above`, `alertKind.below`, `alertKind.change`, `alertKind.notSet` |
 | Display currency | Display Currency | `general.display.currency` |
 | Price alerts | Price Alerts | `general.notification.priceAlert` |
+| Enable price alerts | Enable Price Alerts | `alerts.enabled` |
 | Open at login | Open at Login | `general.launch.atLogin` |
 | Menu bar | Menu Bar | `general.section.menubar` |
 | Settings | Settings | `menu.setting` |

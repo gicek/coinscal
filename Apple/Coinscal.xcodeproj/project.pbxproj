@@ -19,6 +19,7 @@
 		19C391DAEDF1201EB70B9F74 /* MenuBarPanelController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C884C3BC79FBD646A3A155F2 /* MenuBarPanelController.swift */; };
 		1BA517D26003D66B1D26F3DF /* DesktopOverlayController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2BC7B73DD2E7BE30579A8B1E /* DesktopOverlayController.swift */; };
 		1D6E7451E6387D30F908140F /* coins.json in Resources */ = {isa = PBXBuildFile; fileRef = C3723C032BE1902D0A5F193C /* coins.json */; };
+		24D6FB23C89CE5DA9F5B6A77 /* NotchAlertTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 695918E77EA8C789B640A66E /* NotchAlertTests.swift */; };
 		2C6C5EA02B67435939DEB1D2 /* Coin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 997205431AAAC5F18BC0A1D8 /* Coin.swift */; };
 		2D95970353DFC35A7BAE7BA5 /* WidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6DC88EA843E4B88EE5BD7634 /* WidgetSnapshot.swift */; };
 		2EDCC1BE159D32E2CBA6C817 /* WidgetSnapshotWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90DEB4EE3FDFA3728C828123 /* WidgetSnapshotWriter.swift */; };
@@ -50,7 +51,9 @@
 		6C02D47C5839D5B1038DB8E9 /* DesktopOverlayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60D83E7D1AC21D32179D9109 /* DesktopOverlayTests.swift */; };
 		6DF4651D194801ADC077BAFF /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAD0DBD13C028E1224882289 /* TestSupport.swift */; };
 		72B86A1B5975851239460720 /* MenuBarPanelLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4DA64906406B26462CB5FC5 /* MenuBarPanelLayout.swift */; };
+		7A2198AB8955319D1B717490 /* NotchAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2D73A5AA1C769D05E9C2EEE /* NotchAlertView.swift */; };
 		7D22F7059A8D5AC4081D3047 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 250A46DB114B0D19D2ACB3FD /* Assets.xcassets */; };
+		7EEA69A460A1724CDF157F60 /* NotchAlertGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2ADA34C164F128363459861A /* NotchAlertGeometry.swift */; };
 		855B1D471DC2206C7EC566B5 /* CoinPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6BE53218404D7EBE5721921 /* CoinPopoverView.swift */; };
 		858C44AE4A42A2B8E2DD9075 /* WidgetContent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D51C874DE186A6787C21BB67 /* WidgetContent.swift */; };
 		86F20327DF7764321DB0D978 /* CoinCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A0968F3AE7F8A0F5C1E8E20 /* CoinCatalogTests.swift */; };
@@ -89,6 +92,7 @@
 		DC1B686FEB2FA3398EDD7010 /* WatchlistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35BFD92DC151D4E33538F299 /* WatchlistView.swift */; };
 		DE9DD8AA874BC0C059FE1473 /* Color+Hex.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97292B8CB84B2196216FBE26 /* Color+Hex.swift */; };
 		E152F8F520BD1FD50B3344BC /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 250A46DB114B0D19D2ACB3FD /* Assets.xcassets */; };
+		E642C506354FB4C6CD7F8888 /* NotchAlertController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F168DFCC1B6A53A34FDC7C0 /* NotchAlertController.swift */; };
 		E67D58181F2E10AAF06F9855 /* PriceService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 295325D93CBBB7AC04F22104 /* PriceService.swift */; };
 		EF91648095EF95D28B8EAFB1 /* UpdateService.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF3C830B0425BC5C9E1A13B5 /* UpdateService.swift */; };
 		FB54BAA8204FCDDDE1EDDB03 /* CoinscalWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D6975F76715F88CDA6683942 /* CoinscalWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -137,6 +141,7 @@
 		250A46DB114B0D19D2ACB3FD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2920BB2AD42244A64F5F4BD8 /* DisplaySettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplaySettingsView.swift; sourceTree = "<group>"; };
 		295325D93CBBB7AC04F22104 /* PriceService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceService.swift; sourceTree = "<group>"; };
+		2ADA34C164F128363459861A /* NotchAlertGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchAlertGeometry.swift; sourceTree = "<group>"; };
 		2BC7B73DD2E7BE30579A8B1E /* DesktopOverlayController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopOverlayController.swift; sourceTree = "<group>"; };
 		2BD1D1149DDDD85740E774F1 /* WidgetIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetIntents.swift; sourceTree = "<group>"; };
 		32F383236FC4BD641A24ECDC /* CoinListViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinListViewModel.swift; sourceTree = "<group>"; };
@@ -145,6 +150,7 @@
 		3753EA1AFF41CAAB98A5F8DF /* ColorPickerRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ColorPickerRow.swift; sourceTree = "<group>"; };
 		3930C2ABA6AE479749B6AA24 /* PriceFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PriceFormatter.swift; sourceTree = "<group>"; };
 		3BFCF80F14161BC664DC3BE6 /* HTTPClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HTTPClient.swift; sourceTree = "<group>"; };
+		3F168DFCC1B6A53A34FDC7C0 /* NotchAlertController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchAlertController.swift; sourceTree = "<group>"; };
 		47E22FE438BA5F5AC27DC815 /* DesktopOverlayLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopOverlayLayout.swift; sourceTree = "<group>"; };
 		489D418A338C9D27DA670117 /* MenuBarViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarViewModelTests.swift; sourceTree = "<group>"; };
 		4B76D31912A2AA98A9D641ED /* CoinListViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinListViewModelTests.swift; sourceTree = "<group>"; };
@@ -153,6 +159,7 @@
 		60D83E7D1AC21D32179D9109 /* DesktopOverlayTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DesktopOverlayTests.swift; sourceTree = "<group>"; };
 		64E5DC3ED2EFF3947468FF3D /* CoinRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CoinRowView.swift; sourceTree = "<group>"; };
 		66EB518BF0D8AC06B3A3BEEF /* WatchlistReorderSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistReorderSupport.swift; sourceTree = "<group>"; };
+		695918E77EA8C789B640A66E /* NotchAlertTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchAlertTests.swift; sourceTree = "<group>"; };
 		6DC88EA843E4B88EE5BD7634 /* WidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetSnapshot.swift; sourceTree = "<group>"; };
 		701FB4F02C3D8AE63F097ECD /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 		739AAFBE6731B5ABEDA26DAF /* MenuBarPanelLayoutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarPanelLayoutTests.swift; sourceTree = "<group>"; };
@@ -174,6 +181,7 @@
 		B7238E223855713E2112736C /* MenuBarViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuBarViewModel.swift; sourceTree = "<group>"; };
 		BB613D43C8D8A45D2F7F1600 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
 		C270FACCC415E4325EC055B5 /* WatchlistAddCoinPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchlistAddCoinPanel.swift; sourceTree = "<group>"; };
+		C2D73A5AA1C769D05E9C2EEE /* NotchAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchAlertView.swift; sourceTree = "<group>"; };
 		C3365573BC3846AFBE9C919C /* WidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetTests.swift; sourceTree = "<group>"; };
 		C3723C032BE1902D0A5F193C /* coins.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = coins.json; sourceTree = "<group>"; };
 		C461C59F6F2188556297293E /* SettingsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
@@ -308,6 +316,7 @@
 				60D83E7D1AC21D32179D9109 /* DesktopOverlayTests.swift */,
 				739AAFBE6731B5ABEDA26DAF /* MenuBarPanelLayoutTests.swift */,
 				489D418A338C9D27DA670117 /* MenuBarViewModelTests.swift */,
+				695918E77EA8C789B640A66E /* NotchAlertTests.swift */,
 				F1CD616D7206711932A726D2 /* PriceFormatterTests.swift */,
 				536A1769D0E8A30BEACAF869 /* PriceServiceTests.swift */,
 				333B553F20C7CE36EBB3A09B /* SettingsWindowTests.swift */,
@@ -346,12 +355,23 @@
 			path = Services;
 			sourceTree = "<group>";
 		};
+		B916B1E6AB6CDBAA0F398EC1 /* NotchAlert */ = {
+			isa = PBXGroup;
+			children = (
+				3F168DFCC1B6A53A34FDC7C0 /* NotchAlertController.swift */,
+				2ADA34C164F128363459861A /* NotchAlertGeometry.swift */,
+				C2D73A5AA1C769D05E9C2EEE /* NotchAlertView.swift */,
+			);
+			path = NotchAlert;
+			sourceTree = "<group>";
+		};
 		BF1FD669571F6FDB3EF5E58C /* Views */ = {
 			isa = PBXGroup;
 			children = (
 				29E0D77D9B22714C4CE5E46F /* Components */,
 				447E2C84AEBB4A9F0D493A73 /* DesktopOverlay */,
 				61DB7F0F769724346A45B68E /* MenuBar */,
+				B916B1E6AB6CDBAA0F398EC1 /* NotchAlert */,
 				DE19775878723562495A820E /* Settings */,
 			);
 			path = Views;
@@ -603,6 +623,9 @@
 				19C391DAEDF1201EB70B9F74 /* MenuBarPanelController.swift in Sources */,
 				72B86A1B5975851239460720 /* MenuBarPanelLayout.swift in Sources */,
 				0E7749CEC9A076D15E4E7834 /* MenuBarViewModel.swift in Sources */,
+				E642C506354FB4C6CD7F8888 /* NotchAlertController.swift in Sources */,
+				7EEA69A460A1724CDF157F60 /* NotchAlertGeometry.swift in Sources */,
+				7A2198AB8955319D1B717490 /* NotchAlertView.swift in Sources */,
 				3DDD7D5D189CBA2471D1867E /* NotificationService.swift in Sources */,
 				654B9C45A9F625DB173AADC4 /* PriceFormatter.swift in Sources */,
 				E67D58181F2E10AAF06F9855 /* PriceService.swift in Sources */,
@@ -633,6 +656,7 @@
 				6C02D47C5839D5B1038DB8E9 /* DesktopOverlayTests.swift in Sources */,
 				13A5CB0F4800BAFDE4E56B1B /* MenuBarPanelLayoutTests.swift in Sources */,
 				67F4A0B4BC8F85BBE3BCE2FF /* MenuBarViewModelTests.swift in Sources */,
+				24D6FB23C89CE5DA9F5B6A77 /* NotchAlertTests.swift in Sources */,
 				4A55FFA96E3843AD0110EEB1 /* PriceFormatterTests.swift in Sources */,
 				C2D0B9DCC77638A525D33C12 /* PriceServiceTests.swift in Sources */,
 				DB75F1BE2CC6B16CB51F49CE /* SettingsWindowTests.swift in Sources */,
