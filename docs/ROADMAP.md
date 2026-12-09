@@ -2,7 +2,7 @@
 
 ## Status
 
-Version 1.2.0 is the latest release. It includes the menu bar price, panel, watchlist, alerts, display currencies, a price change basis (rolling 24 hours, UTC+0 midnight, or UTC+8 midnight), widgets, desktop ticker, in-app updates, and website. Release verification is tracked in [Validation](VALIDATION.md).
+Version 1.3.0 is the latest release. It includes the menu bar price, panel, watchlist, alerts as system notifications or notch alerts, display currencies, a price change basis (rolling 24 hours, UTC+0 midnight, or UTC+8 midnight), widgets, desktop ticker, in-app updates, and website. Release verification is tracked in [Validation](VALIDATION.md).
 
 ## Candidates
 

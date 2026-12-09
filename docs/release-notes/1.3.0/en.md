@@ -1,0 +1,5 @@
+- Notch alerts: choose "Notch" in Settings → General → Price Alerts to see alerts grow out of the notch, like the iPhone's Dynamic Island. Other displays show them dropping in from the top edge.
+- "Enable Price Alerts" moves to Settings → General, and the Watchlist tells you when alerts are off.
+- Above and Below amounts use tidy decimals, and a price wavering around its threshold alerts only once.
+- Alerts show as banners while Settings is open, and the menu bar panel uses the system menu material.
+- An updated coin list.

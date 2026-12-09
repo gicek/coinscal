@@ -2,7 +2,7 @@
 
 Notable changes to the Coinscal app, newest first. Versions follow `MARKETING_VERSION` in `Apple/project.yml`.
 
-## Unreleased
+## 1.3.0 — 2026-12-09
 
 ### Fixed
 
@@ -18,6 +18,7 @@ Notable changes to the Coinscal app, newest first. Versions follow `MARKETING_VE
 - The menu bar panel uses the background material of the system's menus.
 - "Show Badge" is on by default for new installs.
 - The price alerts switch moves from the watchlist header to Settings → General → Price Alerts, as "Enable Price Alerts". While alerts are off, the Watchlist pane shows a notice with "Turn On".
+- The coin catalog is refreshed: 436 searchable coins.
 
 ## 1.2.0 — 2026-11-18
 
