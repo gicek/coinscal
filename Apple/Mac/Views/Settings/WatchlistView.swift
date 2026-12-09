@@ -522,7 +522,8 @@ struct WatchlistView: View {
                 case .above, .below:
                     if let price = currentPrice, let rate = usdToTargetRate {
                         let multiplier = newKind == .above ? 1.02 : 0.98
-                        let amountUSD = PriceFormatter.alertUsdAmount(fromDisplay: price * multiplier, usdToTargetRate: rate)
+                        let amount = PriceFormatter.roundAlertAmount(price * multiplier)
+                        let amountUSD = PriceFormatter.alertUsdAmount(fromDisplay: amount, usdToTargetRate: rate)
                         rule.notificationThreshold = AlertEvaluator.clampAlertThreshold(amountUSD, kind: newKind)
                     } else {
                         rule.notificationThreshold = AlertEvaluator.clampAlertThreshold(rule.notificationThreshold, kind: newKind)
@@ -712,7 +713,9 @@ private struct WatchlistAlertNumberField: View {
     }
 
     private func syncFromValue() {
-        text = inputRate.map { PriceFormatter.formatAlertAmount(value * $0) } ?? ""
+        text = inputRate.map { rate in
+            kind == .change ? PriceFormatter.formatChangeThreshold(value) : PriceFormatter.formatAlertAmount(value * rate)
+        } ?? ""
     }
 
     private func commit() {
@@ -724,8 +727,10 @@ private struct WatchlistAlertNumberField: View {
         }
         guard let originalText, text != originalText, editingKind == kind, let editingRate,
               let amount = PriceFormatter.parseAlertAmount(text) else { return }
-        if kind == .change || amount > 0 {
-            value = PriceFormatter.alertUsdAmount(fromDisplay: amount, usdToTargetRate: editingRate)
+        if kind == .change {
+            value = amount
+        } else if amount > 0 {
+            value = PriceFormatter.alertUsdAmount(fromDisplay: PriceFormatter.roundAlertAmount(amount), usdToTargetRate: editingRate)
         }
     }
 }

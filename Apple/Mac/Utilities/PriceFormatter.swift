@@ -61,13 +61,37 @@ enum PriceFormatter {
         return display / usdToTargetRate
     }
 
-    /// Preserve decimal places in the editable amount. Very small positive amounts use exponent notation.
+    /// Decimals of an Above / Below amount: 2 from 100, 4 below 100, and 4 significant digits below 0.01.
+    static func alertAmountDecimals(_ amount: Double) -> Int {
+        let magnitude = abs(amount)
+        if magnitude >= 100 { return 2 }
+        if magnitude >= 0.01 || magnitude == 0 { return 4 }
+        return min(3 - Int(floor(log10(magnitude))), 15)
+    }
+
+    /// Rounds an Above / Below amount in the display currency to `alertAmountDecimals`.
+    static func roundAlertAmount(_ amount: Double) -> Double {
+        guard amount.isFinite else { return amount }
+        let scale = pow(10, Double(alertAmountDecimals(amount)))
+        return (amount * scale).rounded() / scale
+    }
+
+    /// The editable amount with exactly `alertAmountDecimals` decimals, for example 123.20 or 12.1212.
     static func formatAlertAmount(_ amount: Double) -> String {
         let formatter = makeFormatter()
-        formatter.maximumFractionDigits = 12
+        let decimals = alertAmountDecimals(amount)
+        formatter.minimumFractionDigits = decimals
+        formatter.maximumFractionDigits = decimals
         formatter.usesGroupingSeparator = false
-        let text = formatter.string(from: NSNumber(value: amount)) ?? String(amount)
-        return amount > 0 && text == "0" ? String(amount) : text
+        return formatter.string(from: NSNumber(value: amount)) ?? String(amount)
+    }
+
+    /// A Change threshold in percent, without trailing zeros (2, 0.5, 12.25).
+    static func formatChangeThreshold(_ percent: Double) -> String {
+        let formatter = makeFormatter()
+        formatter.maximumFractionDigits = 2
+        formatter.usesGroupingSeparator = false
+        return formatter.string(from: NSNumber(value: percent)) ?? String(percent)
     }
 
     static func parseAlertAmount(_ input: String) -> Double? {

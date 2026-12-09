@@ -1,6 +1,9 @@
 import Foundation
 
 enum AlertEvaluator {
+    /// After an Above / Below alert, the price must move back past the threshold by this fraction before the alert
+    /// can fire again, so a price wavering around the threshold alerts once.
+    static let rearmFraction = 0.005
 
     /// Whether a price alert should fire.
     /// Above/Below receive USD prices and fire once when the price crosses the threshold; without a reference price only the reference is set.
@@ -38,12 +41,14 @@ enum AlertEvaluator {
             if coin.referencePrice == nil {
                 coin.referencePrice = newPrice
             }
+        // The reference only returns to the near side of the threshold once the price is 0.5% past it, which
+        // re-arms the alert.
         case .above:
-            if newPrice < tUsd || coin.referencePrice == nil {
+            if newPrice < tUsd * (1 - rearmFraction) || coin.referencePrice == nil {
                 coin.referencePrice = newPrice
             }
         case .below:
-            if newPrice > tUsd || coin.referencePrice == nil {
+            if newPrice > tUsd * (1 + rearmFraction) || coin.referencePrice == nil {
                 coin.referencePrice = newPrice
             }
         }

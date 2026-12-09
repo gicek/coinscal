@@ -14,6 +14,7 @@ Notable changes to the Coinscal app, newest first. Versions follow `MARKETING_VE
 
 ### Changed
 
+- Above / Below amounts use 2 decimals from 100, 4 below 100, and 4 significant digits below 0.01. After firing, they alert again only once the price has moved 0.5% back past the threshold.
 - The menu bar panel uses the background material of the system's menus.
 - "Show Badge" is on by default for new installs.
 - The price alerts switch moves from the watchlist header to Settings → General → Price Alerts, as "Enable Price Alerts". While alerts are off, the Watchlist pane shows a notice with "Turn On".

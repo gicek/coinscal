@@ -53,6 +53,23 @@ import Testing
         #expect(c.referencePrice == 95, "stops following once past the threshold, so a later re-crossing still alerts")
     }
 
+    /// After an alert, a price wavering around the threshold doesn't re-arm it until it moves 0.5% back.
+    @Test func aboveAndBelowRearmOnlyAfterMovingBackPastTheThreshold() {
+        var c = Coin(id: "bitcoin", symbol: "BTC", name: "Bitcoin", rank: 1, logoAssetName: nil, logoURL: nil, referencePrice: 101)
+        AlertEvaluator.updateReferencePriceAfterNoTrigger(coin: &c, newPrice: 99.8, watchlistCoin: coin(.above, 100))
+        #expect(c.referencePrice == 101, "0.2% below: not re-armed")
+        #expect(!triggers(.above, threshold: 100, newPrice: 100.3, referencePrice: c.referencePrice))
+        AlertEvaluator.updateReferencePriceAfterNoTrigger(coin: &c, newPrice: 99.4, watchlistCoin: coin(.above, 100))
+        #expect(c.referencePrice == 99.4)
+        #expect(triggers(.above, threshold: 100, newPrice: 100.3, referencePrice: c.referencePrice), "re-armed after 0.6% below")
+
+        var d = Coin(id: "bitcoin", symbol: "BTC", name: "Bitcoin", rank: 1, logoAssetName: nil, logoURL: nil, referencePrice: 99)
+        AlertEvaluator.updateReferencePriceAfterNoTrigger(coin: &d, newPrice: 100.4, watchlistCoin: coin(.below, 100))
+        #expect(d.referencePrice == 99)
+        AlertEvaluator.updateReferencePriceAfterNoTrigger(coin: &d, newPrice: 100.6, watchlistCoin: coin(.below, 100))
+        #expect(d.referencePrice == 100.6)
+    }
+
     @Test func changeKeepsFirstReferencePrice() {
         var c = Coin(id: "bitcoin", symbol: "BTC", name: "Bitcoin", rank: 1, logoAssetName: nil, logoURL: nil, referencePrice: 100)
         AlertEvaluator.updateReferencePriceAfterNoTrigger(coin: &c, newPrice: 101, watchlistCoin: coin(.change, 2))

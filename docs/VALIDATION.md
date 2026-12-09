@@ -65,7 +65,7 @@ macOS 27.2.1 with a debug build, unless noted.
 - General → Price Alerts in all three languages, with the controls disabled while alerts are off; "Turn On" in the Watchlist notice; switching to "System Notification" asks for permission.
 
 **Settings and desktop ticker**
-- On a real Mac, verify that editing and leaving an absolute alert amount preserves its decimals and that the field waits for the selected currency’s rate. Check reorder with the keyboard and VoiceOver.
+- On a real Mac, verify that an absolute alert amount, proposed or entered, shows the decimals for its magnitude and that the field waits for the selected currency’s rate. Check reorder with the keyboard and VoiceOver.
 - Settings layout and title bar in all three languages, and on macOS 14 and 15.
 - Not yet checked by hand: the notifications-off notice and its "Open System Settings" button, hover delete and the row context menu with a real mouse, the Custom color rows, and the empty watchlist's "Add Coins".
 - Add panel: hover and click to remove and re-add; Return adds the first result.

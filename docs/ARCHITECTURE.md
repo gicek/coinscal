@@ -64,7 +64,7 @@ CoinscalWidget (extension) → WidgetDataLoader → App Group snapshot, or its o
 - Request flow, failover, fill-in, and rate-limit handling: [Data Sources](DATA_SOURCES.md).
 - `AlertEvaluator`:
   - `change`: fires when `|price − reference| / reference × 100 ≥ threshold`, then the reference becomes the price.
-  - `above` / `below`: compare the current and reference USD prices directly against the USD threshold. An alert fires only when a reference exists on the other side. Without a reference it only records one (`updateReferencePriceAfterNoTrigger` describes how it follows the price).
+  - `above` / `below`: compare the current and reference USD prices directly against the USD threshold. An alert fires only when a reference exists on the other side. Without a reference it only records one (`updateReferencePriceAfterNoTrigger` describes how it follows the price). After an alert, the reference returns to the near side only once the price is `rearmFraction` (0.5%) past the threshold, which re-arms the alert.
   - `CoinListViewModel` clears references on a display currency or rule change. Each polling round publishes all changes together with the retrieval time of each updated quote.
 
 ## Coin Catalog Client

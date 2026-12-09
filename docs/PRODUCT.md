@@ -85,7 +85,7 @@ A price list pinned to the desktop, between the wallpaper and the desktop icons,
 
 - An alert fires only while "Enable Price Alerts" is on and the coin's condition isn't "Off". New coins default to "Change 2%".
 - **Change**: fires when the price moves at least N% (0.5–200%) from the reference price, then the reference resets to the current price. The reference is the first price received or the price at the last alert, not the 24h open.
-- **Above / Below**: fires once when the price crosses the threshold; staying past it doesn't repeat. Thresholds are entered in the display currency and stored and evaluated in USD. The amount field waits for an exchange rate for the selected currency. Switching a coin to Above or Below proposes the current price ±2%.
+- **Above / Below**: fires once when the price crosses the threshold; staying past it doesn't repeat, and it fires again only after the price has moved back at least 0.5% past the threshold, so a price wavering around it alerts once. Thresholds are entered in the display currency and stored and evaluated in USD. The amount field waits for an exchange rate for the selected currency. Switching a coin to Above or Below proposes the current price ±2%. Amounts are rounded to 2 decimals from 100, 4 decimals below 100, and 4 significant digits below 0.01 (for example 123.23, 12.1212, 0.00001235).
 - Without a reference (first price after launch, after changing the display currency) the app records one and doesn't fire, since it can't know whether a crossing happened. Changing the display currency resets every reference. Editing a coin’s alert resets that coin’s reference.
 
 ### Notch Alerts

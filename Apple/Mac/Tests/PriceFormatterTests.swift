@@ -32,12 +32,23 @@ import Testing
         #expect(PriceFormatter.formatPercent(0) == "+0.00%")
     }
 
-    @Test func alertInputPreservesDecimalPrecisionAndParsesGrouping() {
-        #expect(PriceFormatter.formatAlertAmount(66_300.4) == "66300.4")
-        #expect(PriceFormatter.formatAlertAmount(0.51) == "0.51")
+    /// 2 decimals from 100, 4 below 100, 4 significant digits below 0.01.
+    @Test func alertAmountUsesFixedDecimalsByMagnitude() {
+        #expect(PriceFormatter.formatAlertAmount(46_545.0608) == "46545.06")
+        #expect(PriceFormatter.formatAlertAmount(123.2) == "123.20")
+        #expect(PriceFormatter.formatAlertAmount(100) == "100.00")
+        #expect(PriceFormatter.formatAlertAmount(12.121234) == "12.1212")
+        #expect(PriceFormatter.formatAlertAmount(0.51) == "0.5100")
+        #expect(PriceFormatter.formatAlertAmount(0.0000123456) == "0.00001235")
+        #expect(PriceFormatter.roundAlertAmount(1391.98219) == 1391.98)
+        #expect(PriceFormatter.roundAlertAmount(99.123456) == 99.1235)
+        #expect(PriceFormatter.roundAlertAmount(0.0000123456) == 0.00001235)
+        #expect(PriceFormatter.formatChangeThreshold(2) == "2")
+        #expect(PriceFormatter.formatChangeThreshold(0.5) == "0.5")
+    }
+
+    @Test func alertInputParsesGrouping() {
         #expect(PriceFormatter.parseAlertAmount("1,000.25") == 1_000.25)
-        let tiny = 1.25868e-13
-        #expect(PriceFormatter.parseAlertAmount(PriceFormatter.formatAlertAmount(tiny)) == tiny)
         #expect(PriceFormatter.parseAlertAmount("1,00.25") == nil)
         #expect(PriceFormatter.parseAlertAmount("1e309") == nil)
     }
